@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
 
+import { DOMAIN } from "@/common/constants/metadata";
 import { getProjectsData } from "@/services/projects";
 
-const BASE_URL = "https://www.onicgustino.my.id";
+const BASE_URL = DOMAIN;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();

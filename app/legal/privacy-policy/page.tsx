@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Privacy Policy for Onic Agustino's Portfolio App regarding TikTok API integration",
   keywords: "portfolio frontend developer, privacy policy, tiktok api",
   alternates: {
-    canonical: `${DOMAIN}/privacy-policy`,
+    canonical: `${DOMAIN}/legal/privacy-policy`,
   },
 };
 

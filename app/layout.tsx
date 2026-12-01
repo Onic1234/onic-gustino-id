@@ -14,6 +14,9 @@ import SkeletonThemeProvider from "@/SkeletonThemeProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL(DOMAIN),
+  alternates: {
+    canonical: "./",
+  },
   description: METADATA.description,
   keywords: METADATA.keyword,
   creator: METADATA.creator,

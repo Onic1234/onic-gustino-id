@@ -1,8 +1,4 @@
-export const DOMAIN =
-  process.env.DOMAIN ||
-  (process.env.NODE_ENV === "development"
-    ? "http://localhost:3000"
-    : "https://onic-gustino-id.vercel.app");
+export const DOMAIN = "https://www.onicgustino.my.id";
 
 export const METADATA = {
   creator: "Onic Agustino",

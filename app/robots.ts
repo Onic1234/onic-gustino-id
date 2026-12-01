@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 
-const BASE_URL = "https://www.onicgustino.my.id";
+import { DOMAIN } from "@/common/constants/metadata";
+
+const BASE_URL = DOMAIN;
 
 export default function robots(): MetadataRoute.Robots {
   return {

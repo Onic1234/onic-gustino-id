@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Terms of Service for Onic Agustino's Portfolio App regarding TikTok API usage",
   keywords: "portfolio frontend developer, terms of service, tiktok api",
   alternates: {
-    canonical: `${DOMAIN}/terms-of-service`,
+    canonical: `${DOMAIN}/legal/terms-of-service`,
   },
 };
 
