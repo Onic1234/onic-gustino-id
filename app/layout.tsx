@@ -11,13 +11,20 @@ import ThemeProviderContext from "@/common/stores/theme";
 import { METADATA, DOMAIN } from "@/common/constants/metadata";
 import { inter } from "@/common/styles/fonts";
 import SkeletonThemeProvider from "@/SkeletonThemeProvider";
+import { MAINTENANCE_MODE } from "@/config";
+import MaintenancePage from "@/modules/maintenance";
 
 export const metadata: Metadata = {
   metadataBase: new URL(DOMAIN),
   alternates: {
     canonical: "./",
   },
-  description: METADATA.description,
+  title: MAINTENANCE_MODE
+    ? `Sedang Dalam Perbaikan & Upgrade ${METADATA.exTitle}`
+    : undefined,
+  description: MAINTENANCE_MODE
+    ? "Website onicgustino.my.id sedang dalam tahap perbaikan dan upgrade untuk tampilan serta performa yang lebih baik. Kami akan segera kembali."
+    : METADATA.description,
   keywords: METADATA.keyword,
   creator: METADATA.creator,
   authors: {
@@ -52,7 +59,9 @@ const RootLayout = async ({
         // data-domains="satriabahari.site"
         // data-website-id="8e2c9f27-a12b-48ca-8130-808ebe377aca"
       ></Script>
-      <body className={inter.className}>
+      <body
+        className={`${inter.className}${MAINTENANCE_MODE ? " bg-[#09090b]" : ""}`}
+      >
         <NextTopLoader
           color="#fbe400"
           initialPosition={0.08}
@@ -64,13 +73,17 @@ const RootLayout = async ({
           speed={200}
           shadow="0 0 10px #fbe400,0 0 5px #ffffb8"
         />
-        <NextIntlClientProvider messages={messages}>
-          <ThemeProviderContext>
-            <SkeletonThemeProvider>
-              <Layouts>{children}</Layouts>
-            </SkeletonThemeProvider>
-          </ThemeProviderContext>
-        </NextIntlClientProvider>
+        {MAINTENANCE_MODE ? (
+          <MaintenancePage />
+        ) : (
+          <NextIntlClientProvider messages={messages}>
+            <ThemeProviderContext>
+              <SkeletonThemeProvider>
+                <Layouts>{children}</Layouts>
+              </SkeletonThemeProvider>
+            </ThemeProviderContext>
+          </NextIntlClientProvider>
+        )}
         <Analytics />
       </body>
     </html>

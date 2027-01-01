@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
@@ -14,12 +15,19 @@ interface LayoutsProps {
 }
 
 const Layouts = ({ children }: LayoutsProps) => {
+  const pathname = usePathname();
+
   useEffect(() => {
     AOS.init({
       duration: 800,
       delay: 50,
     });
   }, []);
+
+  if (pathname === "/maintenance") {
+    return <>{children}</>;
+  }
+
   return (
     <div className="mx-auto max-w-7xl lg:px-12">
       <div className="mx-auto flex flex-col lg:flex-row lg:gap-5 lg:py-4">
