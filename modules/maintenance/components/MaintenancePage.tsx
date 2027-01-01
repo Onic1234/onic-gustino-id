@@ -8,8 +8,6 @@ import {
   BsTiktok,
 } from "react-icons/bs";
 import {
-  FiCheckCircle,
-  FiClock,
   FiMail,
   FiRefreshCw,
   FiTool,
@@ -37,24 +35,6 @@ const SOCIAL_LINKS = [
     label: "TikTok",
     href: "https://www.tiktok.com/@tinooooiii?_r=1&_t=ZS-93f3Ul6E6ad",
     icon: BsTiktok,
-  },
-];
-
-const UPGRADE_STEPS = [
-  {
-    title: "Pembaruan Desain & Tampilan UI",
-    status: "Selesai",
-    state: "done" as const,
-  },
-  {
-    title: "Upgrade Performa, Keamanan & SEO",
-    status: "Sedang Dikerjakan",
-    state: "active" as const,
-  },
-  {
-    title: "Integrasi Fitur & Konten Terbaru",
-    status: "Segera Hadir",
-    state: "upcoming" as const,
   },
 ];
 
@@ -164,84 +144,8 @@ const MaintenancePage = () => {
             </p>
           </div>
 
-          {/* Upgrade Progress Section */}
-          <div className="mt-8 rounded-2xl border border-white/10 bg-black/35 p-5">
-            <div className="flex items-center justify-between text-xs sm:text-sm">
-              <span className="font-medium text-neutral-200">
-                Progres Pembaruan Sistem
-              </span>
-              <span className="font-mono font-semibold text-[#fbe400]">
-                75%
-              </span>
-            </div>
-
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10">
-              <motion.div
-                initial={{ width: "0%" }}
-                animate={{ width: "75%" }}
-                transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
-                className="relative h-full rounded-full bg-gradient-to-r from-amber-400 via-[#fbe400] to-yellow-200"
-              >
-                <motion.div
-                  animate={{ x: ["-100%", "200%"] }}
-                  transition={{
-                    duration: 2.2,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/50 to-transparent"
-                />
-              </motion.div>
-            </div>
-
-            <div className="mt-5 space-y-3">
-              {UPGRADE_STEPS.map((step) => (
-                <div
-                  key={step.title}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-xs sm:text-sm"
-                >
-                  <div className="flex items-center gap-2.5">
-                    {step.state === "done" && (
-                      <FiCheckCircle className="h-4 w-4 shrink-0 text-emerald-400" />
-                    )}
-                    {step.state === "active" && (
-                      <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
-                        <span className="absolute h-3 w-3 animate-ping rounded-full bg-[#fbe400]/60" />
-                        <span className="relative h-2 w-2 rounded-full bg-[#fbe400]" />
-                      </span>
-                    )}
-                    {step.state === "upcoming" && (
-                      <FiClock className="h-4 w-4 shrink-0 text-neutral-500" />
-                    )}
-                    <span
-                      className={
-                        step.state === "upcoming"
-                          ? "text-neutral-500"
-                          : "text-neutral-200"
-                      }
-                    >
-                      {step.title}
-                    </span>
-                  </div>
-
-                  <span
-                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                      step.state === "done"
-                        ? "bg-emerald-500/15 text-emerald-300"
-                        : step.state === "active"
-                          ? "bg-[#fbe400]/15 text-[#fbe400]"
-                          : "bg-white/5 text-neutral-500"
-                    }`}
-                  >
-                    {step.status}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* CTA Buttons */}
-          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="mailto:onicagustino304@gmail.com"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#fbe400] px-5 py-3 text-sm font-semibold text-neutral-950 shadow-[0_0_25px_rgba(251,228,0,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-yellow-300 sm:w-auto"
